@@ -8,7 +8,7 @@
 #   2. .env 의 GEMINI_API_KEY 를 Secret Manager 에 저장 (코드나 이미지에는 안 들어가요)
 #   3. server/ 를 Cloud Run 에 배포
 #   4. 배포 주소를 .env.production 의 VITE_AI_API_URL 에 기록
-#   5. npm run build 로 woolsbappick.ait 다시 생성
+#   5. npm run build 로 parenting.ait 다시 생성
 param(
   [string]$Project = 'gen-lang-client-0213490774',
   [string]$Region = 'asia-northeast3',   # 서울
@@ -113,5 +113,5 @@ if ($LASTEXITCODE -ne 0) { Stop-Deploy "npm run build 에 실패했어요." }
 
 Write-Host "`n[완료] 끝났어요" -ForegroundColor Green
 Write-Host "  AI 서버: $url"
-Write-Host "  업로드할 파일: $(Join-Path (Get-Location) 'woolsbappick.ait')"
+Write-Host "  업로드할 파일: $(Join-Path (Get-Location) 'parenting.ait')"
 Write-Host "  서버 로그 보기: gcloud run services logs read $Service --region $Region"

@@ -13,7 +13,7 @@ declare global {
 
 export const isInToss = typeof window !== 'undefined' && window.ReactNativeWebView != null;
 
-const PREFIX = 'lunch-menu:';
+const PREFIX = 'baby-forge:';
 
 export const storage = {
   async get<T>(key: string, fallback: T): Promise<T> {

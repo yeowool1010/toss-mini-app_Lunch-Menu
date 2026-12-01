@@ -9,7 +9,7 @@
  *   2. server/worker.ts 를 Workers 에 배포
  *   3. .env 의 GEMINI_API_KEY 를 Workers secret 으로 저장 (코드·앱 번들에는 안 들어가요)
  *   4. 서버 상태 확인 후 주소를 .env.production 의 VITE_AI_API_URL 에 기록
- *   5. npm run build 로 woolsbappick.ait 다시 생성
+ *   5. npm run build 로 parenting.ait 다시 생성
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -103,5 +103,5 @@ if (!run('npm', ['run', 'build']).ok) fail('npm run build 에 실패했어요.')
 
 console.log('\n\x1b[32m[완료] 끝났어요\x1b[0m');
 console.log(`  AI 서버: ${url}`);
-console.log(`  업로드할 파일: ${join(root, 'woolsbappick.ait')}`);
+console.log(`  업로드할 파일: ${join(root, 'parenting.ait')}`);
 console.log('  서버 로그 보기: npx wrangler tail');
