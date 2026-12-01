@@ -91,7 +91,11 @@ export function aiErrorMessage(e: unknown): string {
       return 'AI가 지금 바빠요. 대신 기본 추천을 보여드릴게요';
     case 'timeout':
       return 'AI 응답이 늦어서 기본 추천을 보여드릴게요';
+    case 'upstream':
+    case 'internal':
+      return 'AI가 지금 답을 못 해서 기본 추천을 보여드릴게요';
     default:
-      return 'AI에 연결하지 못해서 기본 추천을 보여드릴게요';
+      // network, http_404, http_502(개발 서버 프록시 실패) 등 — AI 서버 자체에 닿지 못함
+      return 'AI 서버에 연결하지 못해서 기본 추천을 보여드릴게요';
   }
 }

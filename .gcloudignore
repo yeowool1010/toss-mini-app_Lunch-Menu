@@ -1,0 +1,13 @@
+# gcloud run deploy --source . 가 업로드할 때 제외할 파일
+# 키가 담긴 .env 는 절대 이미지에 넣지 않아요 (키는 Secret Manager로 전달)
+.env
+.env.*
+node_modules
+dist
+src
+public
+*.ait
+.git
+deploy
+.gcloudignore
+.dockerignore

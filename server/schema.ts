@@ -16,7 +16,7 @@ export const RecommendRequest = z.object({
 });
 export type RecommendRequest = z.infer<typeof RecommendRequest>;
 
-/** Claude가 돌려줄 결과 (structured output) */
+/** AI가 돌려줄 결과 (JSON 스키마로 강제) */
 export const RecommendResult = z.object({
   comment: z.string().describe('추천 전체에 대한 한 줄 코멘트, 해요체, 40자 이내'),
   items: z

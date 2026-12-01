@@ -1,0 +1,19 @@
+// 여울세끼 AI 추천 서버 — Cloudflare Workers (무료 플랜, 카드 등록 불필요)
+// 배포: npm run deploy:worker  /  로그 보기: npx wrangler tail
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yeoul-ai",
+  "account_id": "7b696d0aee40c932962ab2577acc77f0",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // GEMINI_API_KEY 는 여기 적지 말고 secret 으로 넣어요 (배포 스크립트가 .env 에서 읽어 넣어줘요).
+  "vars": {
+    "GEMINI_MODEL": "",
+    "GEMINI_FALLBACK_MODELS": "",
+    // 쉼표로 구분한 허용 Origin. 비우면 모두 허용 (npx wrangler tail 로 [origin] 로그를 보고 채워요)
+    "ALLOWED_ORIGINS": ""
+  }
+}

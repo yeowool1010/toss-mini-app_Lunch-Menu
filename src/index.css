@@ -1,5 +1,5 @@
 /* ============================================================
-   냠픽 — 크림 종이 + 잉크 라인 + 스티커 그림자
+   여울세끼 — 크림 종이 + 잉크 라인 + 스티커 그림자
    ============================================================ */
 :root {
   --paper: #fff4e4;
@@ -131,16 +131,17 @@ p {
 }
 
 .brand__logo {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  background: var(--mustard);
-  color: var(--on-accent);
-  border: var(--line);
-  border-radius: 12px;
-  padding: 4px 12px;
-  box-shadow: var(--pop-sm);
-  transform: rotate(-3deg);
+  margin: -6px 0 -6px -8px;
+  line-height: 0;
+}
+
+/* 600x600 이미지에서 글자가 있는 가운데 띠만 보여줘요 */
+.brand__logo img {
+  width: 210px;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: center 52%;
 }
 
 .brand__date {

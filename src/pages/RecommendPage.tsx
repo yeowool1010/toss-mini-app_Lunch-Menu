@@ -40,6 +40,8 @@ export function RecommendPage(props: Props) {
   const [loadingLine, setLoadingLine] = useState(0);
   const [shuffleItem, setShuffleItem] = useState<RecItem | null>(null);
   const timers = useRef<number[]>([]);
+  const randomRef = useRef<HTMLElement>(null);
+  const aiRef = useRef<HTMLElement>(null);
   const requestId = useRef(0);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -62,6 +64,13 @@ export function RecommendPage(props: Props) {
     lastShownId: result?.source === 'random' ? result.items[0]?.id : undefined,
   };
   const busy = loading || shuffleItem != null;
+
+  // 🎲 결과는 입력 상자 위, AI 결과는 아래에 보여요. 결과 자리가 화면 밖이면 그쪽으로 스크롤해요.
+  const shuffling = shuffleItem != null;
+  useEffect(() => {
+    const target = loading ? aiRef.current : shuffling ? randomRef.current : null;
+    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [loading, shuffling]);
 
   const switchMode = (m: Mode) => {
     if (m === mode) return;
@@ -167,7 +176,7 @@ export function RecommendPage(props: Props) {
       removeFromResult(item.id);
     },
     onShare: async () => {
-      const r = await shareText(`오늘 ${MODE_LABEL[item.kind]}는 ${item.emoji} ${item.name} 어때요?\n${item.reason ?? item.description}`);
+      const r = await shareText(`오늘 ${MODE_LABEL[item.kind]}는 ${item.emoji} ${item.name} 어때요?\n${item.reason ?? item.description}\n\n— 여울세끼에서 추천받았어요`);
       if (r === 'copied') toast('메뉴를 복사했어요');
       else if (r === 'failed') toast('공유하지 못했어요');
     },
@@ -179,7 +188,9 @@ export function RecommendPage(props: Props) {
   return (
     <div className="page">
       <header className="brand">
-        <span className="brand__logo">냠픽</span>
+        <h1 className="brand__logo">
+          <img src="/yeoul_600.png" alt="여울세끼" width={600} height={600} />
+        </h1>
         <span className="brand__date">
           {now.getMonth() + 1}/{now.getDate()} {weekday}요일
         </span>
@@ -199,6 +210,27 @@ export function RecommendPage(props: Props) {
           </button>
         ))}
       </div>
+
+      {/* 🎲 랜덤 결과와 안내는 입력 상자 위 */}
+      {(shuffleItem || result?.source === 'random' || (!loading && !result)) && (
+        <section className="results" aria-live="polite" ref={randomRef}>
+          {shuffleItem && <TicketCard item={shuffleItem} shuffling {...cardHandlers(shuffleItem)} />}
+
+          {result?.source === 'random' &&
+            result.items.map((item) => <TicketCard key={item.id} item={item} {...cardHandlers(item)} />)}
+
+          {!loading && !shuffleItem && !result && (
+            <div className="hint">
+              <span aria-hidden>{mode === 'meal' ? '🥢' : '🧁'}</span>
+              <p>
+                상황을 적거나 골라서 <b>AI 추천</b>을 받아보세요.
+                <br />
+                고민하기 싫다면 🎲를 눌러요.
+              </p>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="ask">
         <label className="ask__title" htmlFor="ask-input">
@@ -230,6 +262,34 @@ export function RecommendPage(props: Props) {
         </div>
       </section>
 
+      {/* ✨ AI 추천 결과는 입력 상자 아래 */}
+      {(loading || result?.source === 'ai') && (
+        <section className="results" aria-live="polite" ref={aiRef}>
+          {loading && (
+            <div className="loading-card">
+              <div className="loading-card__plate" aria-hidden>
+                {MODE_EMOJI[mode]}
+              </div>
+              <p>{LOADING_LINES[loadingLine]}</p>
+            </div>
+          )}
+
+          {result?.source === 'ai' && (
+            <>
+              {result.comment && (
+                <p className="bubble">
+                  <span className="bubble__who">AI</span>
+                  {result.comment}
+                </p>
+              )}
+              {result.items.map((item, i) => (
+                <TicketCard key={item.id} item={item} rank={i} {...cardHandlers(item)} />
+              ))}
+            </>
+          )}
+        </section>
+      )}
+
       <ConditionPanel
         mode={mode}
         mealTime={mealTime}
@@ -238,39 +298,6 @@ export function RecommendPage(props: Props) {
         onChange={props.onFiltersChange}
       />
 
-      <section className="results" aria-live="polite">
-        {loading && (
-          <div className="loading-card">
-            <div className="loading-card__plate" aria-hidden>
-              {MODE_EMOJI[mode]}
-            </div>
-            <p>{LOADING_LINES[loadingLine]}</p>
-          </div>
-        )}
-
-        {shuffleItem && <TicketCard item={shuffleItem} shuffling {...cardHandlers(shuffleItem)} />}
-
-        {result?.source === 'ai' && result.comment && (
-          <p className="bubble">
-            <span className="bubble__who">AI</span>
-            {result.comment}
-          </p>
-        )}
-        {result?.items.map((item, i) => (
-          <TicketCard key={item.id} item={item} rank={result.source === 'ai' ? i : undefined} {...cardHandlers(item)} />
-        ))}
-
-        {!loading && !shuffleItem && !result && (
-          <div className="hint">
-            <span aria-hidden>{mode === 'meal' ? '🥢' : '🧁'}</span>
-            <p>
-              상황을 적거나 골라서 <b>AI 추천</b>을 받아보세요.
-              <br />
-              고민하기 싫다면 🎲를 눌러요.
-            </p>
-          </div>
-        )}
-      </section>
 
       <div className="dock">
         <button type="button" className="dice" onClick={runRandom} disabled={busy} aria-label="랜덤으로 뽑기">
