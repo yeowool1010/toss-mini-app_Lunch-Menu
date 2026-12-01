@@ -42,6 +42,7 @@ npm run dev                 # 앱 + AI 추천 API(/api/recommend) 함께 실행
 
 ## 앱 이름
 - 화면에 보이는 이름은 **여울세끼**예요 (로고 `public/yeoul_600.png`, 브라우저 제목).
+- 앱 아이콘(콘솔 업로드용)은 `brand/yeoul_icon_600.png`예요. `public/` 밖에 둬서 `.ait`에는 안 들어가요.
 - 토스 앱 목록에 보이는 이름은 앱인토스 콘솔에서 정해요.
 - `apps-in-toss.config.ts`의 `appName: 'woolsbappick'`는 콘솔에 등록한 앱 ID라서 그대로 둬요. 바꾸면 배포가 다른 앱으로 인식돼요.
 
